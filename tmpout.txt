@@ -1,0 +1,49 @@
+1) Create the game
+   Ante: 1; bet: 1
+
+2) Read complete pure strategies
+   Player 1 (J, Q, K): ('bet', 'check-call', 'check-fold')
+   Player 2 (J check/bet response, Q ..., K ...): ('check', 'fold', 'bet', 'call', 'check', 'call')
+
+3) Play one hand using those plans
+   Deal: P1=J, P2=Q; sequence: bet, call
+   Payoffs: P1=-2, P2=2
+
+4) Calculate a terminal payoff directly
+   J vs Q, 'bet, fold' -> Player 1 payoff 1
+
+5) Enumerate strategies and build the normal-form matrix
+   Player 1 pure strategies (rows): 27
+   Player 2 pure strategies (columns): 64
+   Matrix shape: (27, 64)
+   A[5, 13] = -0.666667: expected P1 payoff for this strategy pair, averaged over all six deals
+   Example row 5: [ 0.66666667  0.16666667  0.5         0.          0.16666667 -0.33333333
+  0.         -0.5         0.33333333 -0.16666667  0.16666667 -0.33333333
+ -0.16666667 -0.66666667 -0.33333333 -0.83333333  0.66666667  0.16666667
+  0.5         0.          0.16666667 -0.33333333  0.         -0.5
+  0.33333333 -0.16666667  0.16666667 -0.33333333 -0.16666667 -0.66666667
+ -0.33333333 -0.83333333  0.5         0.          0.33333333 -0.16666667
+  0.         -0.5        -0.16666667 -0.66666667  0.16666667 -0.33333333
+  0.         -0.5        -0.33333333 -0.83333333 -0.5        -1.
+  0.5         0.          0.33333333 -0.16666667  0.         -0.5
+ -0.16666667 -0.66666667  0.16666667 -0.33333333  0.         -0.5
+ -0.33333333 -0.83333333 -0.5        -1.        ]
+
+6) Solve the game with the LP benchmark
+   Game value to Player 1: -0.0555555556 (known value: -0.0555555556)
+   P1 mixed-strategy vector: 27 probabilities, sum=1.0000000000
+   P2 mixed-strategy vector: 64 probabilities, sum=1.0000000000
+   P1 guaranteed payoff: -0.0555555556
+   P2 upper bound on P1 payoff: -0.0555555556
+   Saddle-point gap: 1.527e-16
+
+7) Convert mixed plans to behavioral probabilities
+   Rows are J, Q, K.
+   P1 columns: [bet initially, call after checking]:
+[[0.         0.        ]
+ [0.         0.33333333]
+ [0.         1.        ]]
+   P2 columns: [bet after P1 checks, call when facing a bet]:
+[[0.33333333 0.        ]
+ [0.         0.33333333]
+ [1.         1.        ]]
